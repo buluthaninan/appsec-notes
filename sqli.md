@@ -3,7 +3,8 @@
 > Status: in progress. Covered so far: basics, WHERE clause, login bypass
 > (PortSwigger labs + OWASP Juice Shop), UNION attacks, database
 > fingerprinting and enumeration (Oracle, MySQL, Microsoft, PostgreSQL),
-> source-level root cause of Juice Shop's login, and grading an AI reviewer on it.
+> source-level root cause of Juice Shop's login, grading an AI reviewer on it,
+> and blind SQLi with conditional responses.
 
 ## 1. What is it?
 SQL injection is when an attacker slips their own SQL into a query the website
@@ -33,6 +34,7 @@ never meant to have.
 | DB type and version | Version banner shown on the page | Found the column count and text column first, then selected the version into it: `@@version` on MySQL/Microsoft, `banner FROM v$version` on Oracle. Oracle also needs a `FROM` in every `SELECT` (`FROM dual` while counting columns) |
 | Listing DB contents (non-Oracle) | Table and column names, then credentials | `information_schema.tables` to find the users table, `information_schema.columns` to find its columns, then selected the credentials. Table and column names had random suffixes, so they had to be discovered, not guessed |
 | Listing DB contents (Oracle) | Same, with Oracle's catalog | Oracle has no `information_schema`: used `all_tables` and `all_tab_columns` instead. Oracle stores names in upper case, so filters must match that |
+| Blind, conditional responses | A "Welcome back" message appears only when my injected condition is true | Nothing from the query is shown, so I asked yes/no questions through the `TrackingId` cookie. First confirmed the true/false difference in Repeater, then found the password length by asking "is it longer than N?" (true at 19, false at 20). Then Burp Intruder, Cluster bomb with two positions (character position 1–20, character a–z0–9) = 720 requests, using Grep - Match on "Welcome back" to pick the hits. Community edition throttles Intruder, so the next step is my own script |
 
 ## 4. Payloads I used
 - `'+OR+1=1--` (the `+` is a URL-encoded space)
