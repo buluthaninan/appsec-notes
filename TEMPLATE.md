@@ -15,4 +15,8 @@ Where it usually appears, the first tests I try, what I look for in Burp.
 ## 5. How I'd prevent it as a developer
 Vulnerable code -> fixed code (C# / Node.js), plus defense-in-depth.
 
-## 6. References
+## 6. Checking an AI reviewer
+After finding it myself: what an AI tool reported on the same code, which
+claims held up, what it got wrong, what it missed.
+
+## 7. References

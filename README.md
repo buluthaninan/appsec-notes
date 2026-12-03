@@ -23,6 +23,12 @@ Burp Suite Certified Practitioner (BSCP) exam.
 
 Every note follows [TEMPLATE.md](TEMPLATE.md).
 
+I find, exploit and fix each vulnerability by hand first. Only then do I run
+an AI code reviewer on the same code and check its answers against what I
+already know: which findings are real, which are wrong, and what it missed.
+AI tools are getting good at reporting bugs; someone still has to tell which
+reports are true and what to fix first.
+
 ## Contact
 - LinkedIn: [linkedin.com/in/buluthaninan](https://www.linkedin.com/in/buluthaninan/)
 - Email: buluthaninan.dev@gmail.com
